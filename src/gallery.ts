@@ -381,8 +381,13 @@ for (const photo of photos) photo.addEventListener('click', async event => {
   try {
     await print.decode();
   } catch {
-    if (opener === photo && !dialog.open) window.location.assign(photo.href);
-    return;
+    // Safari can reject decode() even when the loaded image is still displayable.
+    // Only fall back to the raw JPEG if the image itself failed to load.
+    if (opener !== photo || dialog.open) return;
+    if (!print.complete || print.naturalWidth === 0) {
+      window.location.assign(photo.href);
+      return;
+    }
   }
   if (opener !== photo || dialog.open) return;
   flip(false);
