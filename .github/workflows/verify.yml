@@ -1,0 +1,46 @@
+# Verify every push and pull request: `astro check` and a full static build.
+
+name: verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  NODE_VERSION: '22.22.1'
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - run: npm ci
+
+      - name: Typecheck and build
+        run: npm run verify
+
+  deploy-check:
+    name: deploy check
+    needs: verify
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Assert the expected entry points exist
+        run: |
+          test -f dist/index.html
+          test -f dist/sitemap-index.xml
+          echo "dist/ contains the expected entry points"
