@@ -27,3 +27,6 @@ pnpm-debug.log*
 /photos-inbox/
 scripts/.venv/
 __pycache__/
+
+# wrangler local state
+.wrangler/

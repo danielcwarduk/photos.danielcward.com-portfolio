@@ -1,0 +1,8 @@
+{
+	// Static-only Worker: serves the Astro build output, no Worker script.
+	"name": "photos-danielcward-com-portfolio",
+	"compatibility_date": "2026-11-28",
+	"assets": {
+		"directory": "./dist"
+	}
+}
