@@ -1,6 +1,6 @@
 # Daniel C. Ward · Photography
 
-The gallery at [photos.danielcward.com](https://photos.danielcward.com). Astro static site, deployed on Vercel.
+The gallery at [photos.danielcward.com](https://photos.danielcward.com). Astro static site, deployed on Cloudflare Pages.
 
 Use the Node version in mise.toml. Install with `pnpm install` (or `npm install`) and run `pnpm dev` for the gallery. Build with `pnpm build`; the output is in `dist/`.
 
